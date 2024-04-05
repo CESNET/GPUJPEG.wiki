@@ -4,4 +4,7 @@ Acknowledgments: project Large Infrastructure [[CESNET | http://www.cesnet.cz]] 
 
 Reference paper:
 HOLUB, Petr - ŠROM, Martin - PULEC, Martin - MATELA, Jiří - JIRMAN, Martin.
-GPU-accelerated DXT and JPEG compression schemes for low-latency network transmissions of HD, 2K, and 4K video. Future Generation Computer Systems, Amsterdam, The Netherlands,
+GPU-accelerated DXT and JPEG compression schemes for low-latency network transmissions of HD, 2K, and 4K video. Future Generation Computer Systems, Amsterdam, The Netherlands, Elsevier Science. ISSN 0167-739X,
+2013, vol. 29, no. 8, 1991–2006-16
+
+#
