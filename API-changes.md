@@ -1,5 +1,26 @@
+0.25.1 (2024-04-05)
+===================
+- added `gpujpeg_default_parameters()` and `gpujpeg_default_image_parameters()` functions to initialize structs _gpujpeg_parameters_ and _gpujpeg_image_parameters_ as follows:
+   ```
+   struct gpujpeg_parameters params = gpujpeg_default_parameters();
+   // not needed - gpujpeg_set_default_parameters(&params);
+   struct gpujpeg_image_parameters params_image = gpujpeg_default_image_parameters();
+   // not needed - gpujpeg_image_set_default_paramete(&params_image);
+   ```
+
+   This is more compact and allows eg. _brace-or-equal_ initialization in C++ as well as following the [always initialize rule](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Res-always). It also prevents the temptation to empty/zero/aggregate initialize the structs, like:
+   ```    
+   struct gpujpeg_parameters params = { }; // bad - empty/zero initialization
+   struct gpujpeg_parameters params = { .verbose = 1 }; // bad - empty/zero-initialized remaining members
+   ```
+
 0.23.0 - 0.25.0 (2024-04-05)
 ===================
+
+**Rationale:** the idea behind removing the `comp_count` from `gpujpeg_image_parameters` is to keep it simply for RAW (input for encoder, output for decoder) image properties, where the image component count is already defined by _pixel_format_. The _comp_count_ now represents the JPEG _internal_ parameter and it is strongly bound to `gpujpeg_parameters::sampling_factor`, both should be set by `gpujpeg_parameters_chroma_subsampling()`. The internal component count can be also different, eg. encoding/decoding grayscale from the color image.
+
+Also, the _encoder_ and _decoder_ should require less tweaking (eg. no explicit configuration of pixel format for the decoder, which was requested for grayscale).
+
 - removed deprecated `gpujpeg_parameters_chroma_subsampling_42{0,2}`
 - removed `comp_count` from `gpujpeg_image_parameters` and moved to `gpujpeg_parameters`. The value should not be set manually, anyways as it is currently bound to subsampling and should be set by `gpujpeg_parameters_chroma_subsampling` (if needed)
 - if the input pixel format is subsampled (eg. `UYVY`), and subsampling not set explicitly, encoded **JPEG** is using the same sampling rate
