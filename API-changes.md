@@ -10,12 +10,12 @@ The changes should be always summarized in [NEWS.md](https://github.com/CESNET/G
 - added `gpujpeg_default_parameters()` and `gpujpeg_default_image_parameters()` functions to initialize structs _gpujpeg_parameters_ and _gpujpeg_image_parameters_ as follows:
    ```
    struct gpujpeg_parameters params = gpujpeg_default_parameters();
-   // not needed - gpujpeg_set_default_parameters(&params);
+   // not needed gpujpeg_set_default_parameters(&params);
    struct gpujpeg_image_parameters params_image = gpujpeg_default_image_parameters();
-   // not needed - gpujpeg_image_set_default_paramete(&params_image);
+   // not needed gpujpeg_image_set_default_paramete(&params_image);
    ```
 
-   This is more compact and allows eg. _brace-or-equal_ initialization in C++ as well as following the [always initialize rule](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Res-always). It also prevents the temptation to empty/zero/aggregate initialize the structs, like:
+   This is more compact and allows eg. _brace-or-equal_ initialization in C++ as well as following the [always initialize rule](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Res-always). It also redudces the temptation to empty/zero/aggregate initialize the structs, like:
    ```    
    struct gpujpeg_parameters params = { }; // bad - empty/zero initialization
    struct gpujpeg_parameters params = { .verbose = 1 }; // bad - empty/zero-initialized remaining members
