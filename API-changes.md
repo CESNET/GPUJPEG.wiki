@@ -1,4 +1,4 @@
-The changes should be always summarized in [NEWS.md](../NEWS.md), although there can be less details.
+The changes should be always summarized in [NEWS.md](https://github.com/CESNET/GPUJPEG/blob/master/NEWS.md), although there can be less details.
 
 0.25.2 (2024-04-09)
 ===================
