@@ -2,7 +2,7 @@ The changes should be always summarized in [NEWS.md](https://github.com/CESNET/G
 
 0.25.2 (2024-04-09)
 ===================
-- the _encoder_ can now encode grayscale image if subsampling 4:0:0 is specified
+- the _encoder_ can now encode grayscale image if subsampling 4:0:0 is specified _even for color input image_
 - _gpujpeg_parameters_chroma_subsampling()_ can now take _GPUJPEG_SUBSAMPLING_UNKNOWN_ as a parameter, in which case **implicit** selection of JPEG subsampling based on input image pixel format subsampling is set. This is because the caller may want to set the subsampling **expliclity** for one picture but return to _implicit_ setting for later images.
 
 0.25.1 (2024-04-05)
